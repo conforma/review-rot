@@ -15,13 +15,6 @@
     --ci-pending: #dbab09;
     --ci-unknown: #959da5;
 
-    --size-xs: #28a745;
-    --size-s: #28a745;
-    --size-m: #dbab09;
-    --size-l: #e36209;
-    --size-xl: #d73a49;
-    --size-xxl: #d73a49;
-
     --age-warn: #b08800;
     --age-old: #e36209;
     --age-critical: #d73a49;
@@ -348,35 +341,22 @@ select:focus {
     background: var(--ci-unknown);
 }
 
-.size-badge {
-    display: inline-block;
-    padding: 0 6px;
-    border-radius: 10px;
+.diff-badge {
+    display: inline-flex;
+    gap: 4px;
     font-size: var(--font-size-sm);
     font-weight: 500;
-    color: #fff;
     line-height: 18px;
     white-space: nowrap;
     flex-shrink: 0;
 }
 
-.size-badge.size-xs,
-.size-badge.size-s {
-    background: var(--size-xs);
+.diff-add {
+    color: var(--ci-success);
 }
 
-.size-badge.size-m {
-    background: var(--size-m);
-    color: var(--text);
-}
-
-.size-badge.size-l {
-    background: var(--size-l);
-}
-
-.size-badge.size-xl,
-.size-badge.size-xxl {
-    background: var(--size-xl);
+.diff-del {
+    color: var(--ci-failure);
 }
 
 .reviews-cell {
