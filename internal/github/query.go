@@ -35,6 +35,8 @@ type prNode struct {
 	UpdatedAt  time.Time
 	IsDraft    bool
 	HeadRefOid string
+	Additions  int
+	Deletions  int
 
 	Author struct {
 		TypeName  string `graphql:"__typename"`
@@ -141,7 +143,8 @@ func transformPR(node prNode, repo string) model.PullRequest {
 	}
 
 	pr.CIStatus = extractCIStatus(node)
-	pr.Size = extractSize(node)
+	pr.Additions = node.Additions
+	pr.Deletions = node.Deletions
 	reviews, changeRequests := extractReviews(node)
 	pr.Reviews = reviews
 	pr.UnresolvedConversations = countUnresolved(node) + changeRequests
@@ -160,16 +163,6 @@ func extractCIStatus(node prNode) *string {
 	}
 	s := commit.StatusCheckRollup.State
 	return &s
-}
-
-func extractSize(node prNode) *string {
-	for _, label := range node.Labels.Nodes {
-		if strings.HasPrefix(label.Name, "size: ") {
-			size := strings.TrimPrefix(label.Name, "size: ")
-			return &size
-		}
-	}
-	return nil
 }
 
 func extractReviews(node prNode) (model.Reviews, int) {

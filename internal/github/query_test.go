@@ -59,34 +59,6 @@ func TestExtractCIStatusNoCommits(t *testing.T) {
 	}
 }
 
-func TestExtractSize(t *testing.T) {
-	tests := []struct {
-		labels []string
-		want   *string
-	}{
-		{[]string{"size: M", "lgtm"}, strPtr("M")},
-		{[]string{"lgtm", "approved"}, nil},
-		{[]string{"size: XS"}, strPtr("XS")},
-		{[]string{"size: XXL", "size: S"}, strPtr("XXL")}, // multiple size labels returns first match
-		{nil, nil},
-	}
-
-	for _, tt := range tests {
-		node := prNode{}
-		for _, l := range tt.labels {
-			node.Labels.Nodes = append(node.Labels.Nodes, struct{ Name string }{Name: l})
-		}
-		got := extractSize(node)
-		if (got == nil) != (tt.want == nil) {
-			t.Errorf("labels=%v: got %v, want %v", tt.labels, got, tt.want)
-			continue
-		}
-		if got != nil && *got != *tt.want {
-			t.Errorf("labels=%v: got %q, want %q", tt.labels, *got, *tt.want)
-		}
-	}
-}
-
 func makeReviewNodeState(authorType, login, oid, state string) struct {
 	ID     string
 	Author struct {
@@ -158,6 +130,8 @@ func TestTransformPR(t *testing.T) {
 		IsDraft:    true,
 		CreatedAt:  created,
 		UpdatedAt:  updated,
+		Additions:  274,
+		Deletions:  2,
 	}
 	node.URL = makeURI("https://github.com/conforma/policy/pull/42")
 	node.Author.TypeName = "User"
@@ -182,6 +156,9 @@ func TestTransformPR(t *testing.T) {
 	}
 	if pr.Labels == nil {
 		t.Error("Labels should be non-nil empty slice")
+	}
+	if pr.Additions != 274 || pr.Deletions != 2 {
+		t.Errorf("Additions/Deletions = %d/%d, want 274/2", pr.Additions, pr.Deletions)
 	}
 	if pr.CreatedAt != "2025-03-15T10:30:00Z" {
 		t.Errorf("CreatedAt = %q, want 2025-03-15T10:30:00Z", pr.CreatedAt)
@@ -490,8 +467,6 @@ func TestTransformPRDismissedReviewID(t *testing.T) {
 		})
 	}
 }
-
-func strPtr(s string) *string { return &s }
 
 func TestIsBotLogin(t *testing.T) {
 	cases := []struct {

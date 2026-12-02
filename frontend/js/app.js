@@ -337,10 +337,17 @@ function renderCIStatus(status) {
     return `<span class="ci-dot ${cls}"></span>`;
 }
 
-function renderSize(size) {
-    if (!size) return '';
-    const cls = 'size-' + safeClass(size.toLowerCase());
-    return `<span class="size-badge ${cls}">${escapeHtml(size)}</span>`;
+function compactCount(n) {
+    if (n < 1000) return String(n);
+    return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+}
+
+function renderDiffCount(pr) {
+    if (!pr.additions && !pr.deletions) return '';
+    return `<span class="diff-badge">` +
+        `<span class="diff-add">+${compactCount(pr.additions || 0)}</span>` +
+        `<span class="diff-del">−${compactCount(pr.deletions || 0)}</span>` +
+        `</span>`;
 }
 
 function renderRow(pr) {
@@ -353,7 +360,7 @@ function renderRow(pr) {
         <td class="pr-cell">
             <div class="pr-title-row">
                 <a href="${escapeHtml(pr.url || '')}" target="_blank" rel="noopener">${escapeHtml(pr.title || '')}</a>
-                ${renderSize(pr.size)}${draftBadge}
+                ${renderDiffCount(pr)}${draftBadge}
             </div>
             <div class="pr-info-line">
                 <span class="pr-repo">${escapeHtml(pr.repo || '')}</span>

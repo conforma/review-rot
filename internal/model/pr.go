@@ -80,7 +80,8 @@ type PullRequest struct {
 	IsDraft                 bool     `json:"is_draft"`
 	IsAutomated             bool     `json:"is_automated"`
 	CIStatus                *string  `json:"ci_status"`
-	Size                    *string  `json:"size"`
+	Additions               int      `json:"additions"`
+	Deletions               int      `json:"deletions"`
 	Reviews                 Reviews  `json:"reviews"`
 	UnresolvedConversations int      `json:"unresolved_conversations"`
 	Labels                  []string `json:"labels"`
