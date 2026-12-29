@@ -7,7 +7,7 @@ The project was inspired by
 [review-rot](https://github.com/redhat-aqe/review-rot), and its name is an
 acronym for a familiar request in code review: "Please take a look".
 
-Live example: **[conforma.dev/review-rot](https://conforma.dev/review-rot/)**
+Live example: **[conforma.dev/ptal](https://conforma.dev/ptal/)**
 
 ## How it works
 
